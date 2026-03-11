@@ -12,7 +12,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     $add_demande = $pdo->prepare('insert into demande_devis(email , discpline , cours,objectif,message,niveau , date)values(?,?,?,?,?,?,?)');
     $add_demande->execute([$email,$discpline,$cours,$objectif,$message,$niveau,date('y-m-d')]);
-    $to = $email; // adresse de l'utilisateur
+    $to = $email; 
     $subject = "Votre demande de devis personnalisé – Sportify";
     $mail_message = "
     Bonjour,
@@ -53,7 +53,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css" >
+    <link href="../css/style.css" >
 
 </head>
 <body>
@@ -75,7 +75,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <li><strong>Message :</strong> <?php echo $message; ?></li>
       </ul>
       <p>Nous vous contacterons sous 24 heures avec une estimation.</p>
-      <a href="accueil.php" class="btn btn-primary w-100">D'accord</a>
+      <a href="accueil.php" class="btn btn-dark w-100">D'accord</a>
 
     </div>
   </div>

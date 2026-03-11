@@ -1,8 +1,8 @@
 <?php
 $host = 'localhost';
-$dbname = 'auth_db';
+$dbname = 'sportify';
 $username = 'root';
-$password = 'root';
+$password = '';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);

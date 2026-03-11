@@ -8,7 +8,7 @@
       <div class="col-md-4 d-flex flex-column  align-items-start" style="border-right: 2px solid white; border-left: 2px solid white;">
         <h5>Liens utiles</h5>
         <ul class="list-unstyled">
-          <li><a class="text-light" href="login.php">Connexion</a></li>
+          <li><a class="text-light" href="accueil.php">Accueil</a></li>
           <li><a class="text-light" href="activitées.php">Activités</a></li>
           <li><a class="text-light" href="contact.php">Contact</a></li>
         </ul>

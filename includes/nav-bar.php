@@ -23,7 +23,7 @@
                     <li class="nav-item">
                         <?php
                           if(isset($_SESSION['user'])){
-                            echo "<a class='nav-link' href='logout.php'>Deconnexion</a>";
+                            echo "<a class='btn btn-outline-light ms-2 ' href='logout.php'>Deconnexion</a>";
                           }else{
                             echo "<a class='btn btn-outline-light ms-2 ".(basename($_SERVER['PHP_SELF']) == 'login.php'? 'active' : '') . "' href='login.php'>Connexion</a>";
                           }

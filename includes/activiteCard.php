@@ -15,7 +15,7 @@
                 }else if (isset($inscrit)  && $inscrit == true){
                     echo "<button id='register-btn' class='btn btn-dark register-button' disabled>deja inscrit</button>";
                 }else{
-                    echo "<button type='submit' name='inscription' value=".$activite['id']." class='btn btn-primary register-button'>S'inscrire</button>";
+                    echo "<button type='' id='submitInscription' name='inscription' value=".$activite['id']." class='btn btn-primary register-button' onclick='alertRecap()').style.display=/'none/' '>S'inscrire</button>";
                 }
             }else{
                 echo "<a href='../pages/login.php' class='btn btn-dark'>Se connecter</a>";

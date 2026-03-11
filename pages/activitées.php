@@ -8,9 +8,9 @@ if(isset($_POST['inscription'])){
         $add_inscription = $pdo->prepare('insert into inscriptions (id_user ,  id_activite , date_inscription) values (?,?,?)');
         $add_inscription->execute([$_SESSION['user']['id'], $_POST['inscription'] , date("Y-m-d")]);
 }
+
 $fetch_inscriptions = $pdo->prepare(query: 'SELECT * FROM inscriptions WHERE id_user = ?');
 $fetch_inscriptions->execute([$_SESSION['user']['id']]);
-
 $user_inscriptions = $fetch_inscriptions->fetchAll(PDO::FETCH_ASSOC); 
 }
 ?>
@@ -23,7 +23,7 @@ $user_inscriptions = $fetch_inscriptions->fetchAll(PDO::FETCH_ASSOC);
     <title>Activités Sportives</title>
     <!-- Lien vers Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=1.8" rel="stylesheet">
+    <link href="../css/style.css?v=1.8" rel="stylesheet">
    
 </head>
 <body>
@@ -56,9 +56,14 @@ $user_inscriptions = $fetch_inscriptions->fetchAll(PDO::FETCH_ASSOC);
         </div>
           
     </div>
+
     <!-- Footer -->
     <?php include '../includes/footer.php';?>
+     <script>
+        
+        
 
+     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

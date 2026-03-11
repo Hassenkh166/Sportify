@@ -1,11 +1,18 @@
 
 <?php
-
 require "../config.php" ;
 session_start();
 $avis = $pdo->prepare("SELECT * FROM avis ");
 $avis->execute() ;
 $avis = $avis->fetchAll(PDO::FETCH_ASSOC) ;
+if($_SERVER['REQUEST_METHOD']=='POST'){
+    $rate = $_POST['rating'];
+    $feedback = $_POST['feedback'];
+    $user_id = $_SESSION['user']['id'] ;
+    $date = date("Y-m-d H:i:s") ;
+    $stmt = $pdo->prepare("INSERT INTO avis (user_id,nom ,prenom,message, nb_stars ,date) VALUES (?, ?, ? , ?, ?, ?)");
+    $stmt->execute([$user_id,$_SESSION["user"]["nom"],$_SESSION["user"]["prenom"],$feedback,$rate ,$date]);
+}
 ?>
 
 <!DOCTYPE html>
@@ -16,7 +23,7 @@ $avis = $avis->fetchAll(PDO::FETCH_ASSOC) ;
   <title>Sportify - Accueil</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="../assets/css/style.css?v=1.9" rel="stylesheet">
+  <link href="../css/style.css?v=1.9" rel="stylesheet">
  
 </head>
 <body class="body-secondary">
@@ -61,8 +68,8 @@ $avis = $avis->fetchAll(PDO::FETCH_ASSOC) ;
             <i class="bi bi-plus"></i>  
           </button>' ;
            }else {
-             echo '  <button class ="btn btn-outline-dark ">Se connecter</button> ';
-           }
+            echo '<button class="btn btn-outline-dark" onclick="window.location.href=\'login.php\'">Se connecter</button>';
+          }
         ?>
     </div>
     </div>
@@ -101,11 +108,11 @@ $avis = $avis->fetchAll(PDO::FETCH_ASSOC) ;
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <!-- Formulaire pour donner un avis -->
-                    <form method="POST" action="" id="feedbackForm">
+                    <form method="POST" action="accueil.php" id="feedbackForm">
                         <div class="mb-3">
                             <label for="rating" class="form-label">Note :</label>
                             <select id="rating" class="form-select" name="rating">
+                                <option value="0" disabled selected>-- Choisissez une note --</option>
                                 <option value="1">1</option>
                                 <option value="2">2</option>
                                 <option value="3">3</option>
@@ -117,31 +124,15 @@ $avis = $avis->fetchAll(PDO::FETCH_ASSOC) ;
                             <label for="feedback" class="form-label">Votre avis :</label>
                             <textarea id="feedback" class="form-control" name="feedback" rows="4" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-dark">Soumettre</button>
+                        <button id="submit-btn" type="button" class="btn btn-dark" >Soumettre</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 
-    <script>
-        document.getElementById("feedbackForm").onsubmit = function(event) {
-    event.preventDefault(); // Empêche la soumission du formulaire classique
-    var rating = document.getElementById("rating").value;
-    var feedback = document.getElementById("feedback").value;
-    
-    // Afficher les valeurs dans la console pour la démonstration
-    console.log("Note: " + rating);
-    console.log("Avis: " + feedback);
-    
-    // Fermer la modale après soumission
-    var myModal = new bootstrap.Modal(document.getElementById('feedbackModal'));
-    myModal.hide();
-    
-    alert("Merci pour votre avis !");
-};
-    </script>
-
+   
+  <script src="../js/accueil.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

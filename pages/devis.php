@@ -15,7 +15,7 @@ $courses = $get_courses->fetchAll(PDO::FETCH_ASSOC) ;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="../assets/css/style.css?v=1.5" rel="stylesheet">  
+    <link href="../css/style.css?v=1.5" rel="stylesheet">  
 
 </head>
 <body>
@@ -88,7 +88,7 @@ $courses = $get_courses->fetchAll(PDO::FETCH_ASSOC) ;
     <!-- Footer -->
      <?php include '../includes/footer.php';?>
 
-  <script src="../assets/js/devis.js"></script>
+  <script src="../js/devis.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
